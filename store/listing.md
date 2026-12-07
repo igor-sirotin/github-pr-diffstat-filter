@@ -1,6 +1,7 @@
 # Chrome Web Store listing
 
 Source of truth for the fields the CWS API can't set. Paste into the Developer Dashboard
+Keep the description free of keyword lists (e.g. lists of package managers): CWS rejects them as spam ("Yellow Argon").
 on first submission and whenever this file changes.
 
 ## Package
@@ -28,7 +29,7 @@ Hover over the numbers to see which files were excluded.
 Left to review: once you mark files as Viewed, a pill next to the diffstat shows the line counts that are still unviewed and a pie that fills up as you go. This needs a GitHub token.
 
 • Patterns use gitignore syntax: flake.lock, vendor/, *.snap, docs/**/gen.md
-• Defaults cover common lockfiles (npm, yarn, pnpm, bun, Cargo, Go, Poetry, uv, Bundler, Composer, Nix)
+• Comes with defaults for the lockfiles of common package managers; edit or replace them in the options
 • Optional fine-grained GitHub tokens, one per organization if you need private repos from several
 • Works on every PR tab and in the classic Files changed view
 • No analytics, no tracking, no server. Tokens stay on your device and are only sent to api.github.com
