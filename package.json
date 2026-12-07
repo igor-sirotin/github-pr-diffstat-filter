@@ -6,7 +6,8 @@
     "test": "node --test test/*.test.js",
     "e2e": "node scripts/e2e.mjs",
     "package": "node scripts/package.mjs",
-    "store:assets": "node scripts/store-assets.mjs"
+    "store:assets": "node scripts/store-assets.mjs",
+    "shots": "node scripts/options-shots.mjs"
   },
   "devDependencies": {
     "playwright": "^1.63.0"
