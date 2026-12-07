@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Options page redesigned with the Igor Sirotin Design System: grayscale tokens, Instrument Serif /
+  Geist / Geist Mono (bundled, no outside requests), section labels, a switch for "Left to review",
+  and a sticky Save bar. Dark mode follows the OS. Status messages no longer use red/green.
+- Store screenshot 2 regenerated from the new options page (`npm run shots -- --store`).
+
 ## 0.2.1 (unreleased)
 
 First Chrome Web Store release.

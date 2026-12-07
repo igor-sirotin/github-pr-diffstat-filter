@@ -27,7 +27,11 @@ function addOwnerRow(owner = '', token = '') {
   tokenInput.spellcheck = false;
   tokenInput.value = token;
 
+  ownerInput.setAttribute('aria-label', 'Organization or user');
+  tokenInput.setAttribute('aria-label', 'Token');
+
   const remove = document.createElement('button');
+  remove.className = 'ghost';
   remove.textContent = 'Remove';
   remove.addEventListener('click', () => row.remove());
 
@@ -56,6 +60,7 @@ function readOwnerTokens() {
 }
 
 async function load() {
+  $('version').textContent = `v${ext.runtime.getManifest().version}`;
   const { patterns, showViewed } = await ext.storage.sync.get({ patterns: core.DEFAULT_PATTERNS, showViewed: true });
   const { token, ownerTokens } = await ext.storage.local.get({ token: '', ownerTokens: [] });
   $('show-viewed').checked = showViewed;

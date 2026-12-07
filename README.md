@@ -97,7 +97,13 @@ GH_TOKEN=... npm run e2e -- https://github.com/logos-co/logos-chat-module/pull/7
 VIEWED=README.md,src/a.rs GH_TOKEN=... npm run e2e -- <pr-url>   # pretend these files are viewed
 npm run package    # dist/<name>-<version>.zip, checks manifest/package.json versions agree
 npm run store:assets  # icons and store images from store/
+npm run shots -- <dir>  # options page screenshots, light and dark (popup and full page)
+npm run shots -- --store  # docs/org-tokens.png for store screenshot 2; run store:assets after
 ```
+
+The options page follows the Igor Sirotin Design System (Claude Design): `src/tokens.css` is copied
+verbatim from it, `src/options.css` adapts its base styles and form components, and the fonts in
+`src/fonts/` are bundled so the page makes no outside requests. Grayscale only; errors are stated in words.
 
 ## Releasing
 

@@ -14,8 +14,8 @@ const cfg = JSON.parse(readFileSync(r('store/config.json'), 'utf8'));
 const dataUrl = (p, type) => `data:${type};base64,${readFileSync(r(p)).toString('base64')}`;
 const svg = readFileSync(r('store/icon.svg'), 'utf8');
 const fonts = `
-  @font-face { font-family: 'Instrument Serif'; src: url(${dataUrl('store/fonts/instrument-serif.woff2', 'font/woff2')}); }
-  @font-face { font-family: 'Geist'; font-weight: 100 900; src: url(${dataUrl('store/fonts/geist.woff2', 'font/woff2')}); }
+  @font-face { font-family: 'Instrument Serif'; src: url(${dataUrl('src/fonts/instrument-serif.woff2', 'font/woff2')}); }
+  @font-face { font-family: 'Geist'; font-weight: 100 900; src: url(${dataUrl('src/fonts/geist.woff2', 'font/woff2')}); }
   * { margin: 0; box-sizing: border-box; }`;
 const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 

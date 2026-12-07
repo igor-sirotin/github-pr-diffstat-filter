@@ -1,0 +1,218 @@
+/* Options page in the Igor Sirotin Design System. Values come from tokens.css; the base rules
+   below are adapted from the design system's components/bundle.css and its Input, Textarea,
+   Button, Switch and SectionLabel components. Fonts are bundled (src/fonts), not loaded from a CDN. */
+
+@font-face { font-family: "Instrument Serif"; font-weight: 400; src: url(fonts/instrument-serif.woff2) format("woff2"); }
+@font-face { font-family: "Geist"; font-weight: 100 900; src: url(fonts/geist.woff2) format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-weight: 100 900; src: url(fonts/geist-mono.woff2) format("woff2"); }
+
+:root {
+  --type-title: var(--weight-regular) var(--text-xl) / var(--leading-snug) var(--font-display);
+  --type-body: var(--weight-regular) var(--text-base) / var(--leading-relaxed) var(--font-sans);
+  --type-small: var(--weight-regular) var(--text-sm) / var(--leading-normal) var(--font-sans);
+  --type-mono: var(--weight-regular) var(--text-xs) / var(--leading-normal) var(--font-mono);
+  --type-label: var(--weight-medium) var(--text-2xs) / 1 var(--font-mono);
+  --shadow-focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--focus-ring);
+  --dur-instant: 90ms;
+  --dur-fast: 140ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: var(--dur-fast) var(--ease-out);
+  color-scheme: light dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-instant: 0ms; --dur-fast: 0ms; }
+}
+
+/* Dark theme follows the OS, same values as the design system's bundle.css. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: var(--gray-950);
+    --bg-subtle: #101010;
+    --surface-card: #121212;
+    --surface-sunken: #161616;
+    --surface-inverse: var(--gray-50);
+    --text-primary: var(--gray-50);
+    --text-secondary: var(--gray-400);
+    --text-tertiary: #808080;
+    --text-inverse: var(--gray-950);
+    --text-inverse-secondary: var(--gray-600);
+    --text-link: var(--gray-50);
+    --border: #242424;
+    --border-strong: #333333;
+    --border-inverse: var(--gray-300);
+    --accent: var(--gray-50);
+    --accent-fg: var(--gray-950);
+    --accent-hover: var(--gray-200);
+    --surface-inverse-hover: var(--gray-200);
+    --focus-ring: var(--gray-50);
+    --status-live: #5fae8c;
+    --hairline: rgba(255, 255, 255, 0.1);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+/* Fixed width: a toolbar popup is sized by its content (Chrome caps it at 800x600). */
+body {
+  width: 560px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font: var(--type-small);
+  text-wrap: pretty;
+}
+p { margin: 0; }
+em { font-style: normal; color: var(--text-primary); }
+code { font-family: var(--font-mono); font-size: 0.92em; }
+::selection { background: var(--text-primary); color: var(--bg); }
+
+/* Header: title in the display face, version in mono. */
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-7) var(--space-7) 0;
+}
+h1 {
+  margin: 0;
+  font: var(--type-title);
+  letter-spacing: var(--tracking-tight);
+}
+.version { font: var(--type-mono); color: var(--text-tertiary); }
+
+main { padding: 0 var(--space-7); }
+section { padding-top: var(--space-7); }
+
+/* SectionLabel: uppercase mono label with a trailing hairline. */
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin: 0 0 var(--space-4);
+  font: var(--type-label);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+.label::after { content: ""; flex: 1; height: var(--hairline-width); background: var(--border); }
+.label .optional { letter-spacing: var(--tracking-wide); color: var(--text-tertiary); opacity: 0.7; }
+
+.hint { color: var(--text-secondary); margin-bottom: var(--space-5); }
+
+/* Input / Textarea: 1px strong border, 8px radius, focus darkens the border only. */
+input[type="text"], input[type="password"], textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--space-5);
+  height: 36px;
+  border: var(--hairline-width) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font: var(--type-mono);
+  outline: none;
+  transition: border-color var(--transition-base);
+}
+textarea {
+  height: 148px;
+  padding: 10px var(--space-5);
+  resize: vertical;
+}
+input:focus, textarea:focus { border-color: var(--text-primary); }
+::placeholder { color: var(--text-tertiary); opacity: 1; }
+
+/* Button: primary is the inverted block; secondary is outlined; ghost is text only. */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 32px;
+  padding: 0 var(--space-6);
+  border: var(--hairline-width) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font: var(--type-small);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-tight);
+  cursor: pointer;
+  transition: background var(--transition-base), border-color var(--transition-base), transform var(--dur-instant) var(--ease-out);
+}
+button:hover { background: var(--bg-subtle); }
+button:active { transform: translateY(1px); }
+button:focus-visible, input[role="switch"]:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+button.primary:hover { background: var(--accent-hover); }
+button.ghost { background: transparent; border-color: transparent; color: var(--text-secondary); padding: 0 var(--space-4); }
+button.ghost:hover { background: var(--surface-sunken); color: var(--text-primary); }
+
+/* Switch: a checkbox drawn as the design system's track; the track inverts when on. */
+.switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin-bottom: var(--space-4);
+  font: var(--type-small);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+input[role="switch"] {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  border: var(--hairline-width) solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+  cursor: pointer;
+  transition: background var(--transition-base), border-color var(--transition-base);
+}
+input[role="switch"]::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+  background: var(--text-tertiary);
+  transition: transform var(--dur-fast) var(--ease-out), background var(--transition-base);
+}
+input[role="switch"]:checked { background: var(--accent); border-color: transparent; }
+input[role="switch"]:checked::before { background: var(--accent-fg); transform: translateX(14px); }
+
+.field-head { display: flex; justify-content: flex-end; margin-top: var(--space-3); }
+
+.owner-row { display: flex; gap: var(--space-4); align-items: center; margin-bottom: var(--space-4); }
+.owner-row .owner { flex: 0 0 160px; }
+.owner-row .token { flex: 1 1 auto; }
+.owner-row button { padding: 0 var(--space-4); }
+
+.row { display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap; }
+
+/* Status lines are stated in words, never in colour: errors darken to the primary text colour. */
+#status, #token-status { font: var(--type-mono); color: var(--text-secondary); }
+#token-status { white-space: pre-line; margin-top: var(--space-4); }
+#token-status:empty { display: none; }
+.bad { color: var(--text-primary) !important; }
+
+/* Save stays reachable while the popup scrolls. */
+footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin-top: var(--space-7);
+  padding: var(--space-5) var(--space-7);
+  border-top: var(--hairline-width) solid var(--border);
+  background: var(--bg);
+}
