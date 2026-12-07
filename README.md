@@ -25,7 +25,9 @@ It works in the PR header on every PR tab (conversation, commits, checks) and in
 
 ## Install
 
-Chrome / Chromium / Brave / Edge:
+Chrome / Chromium / Brave / Edge: from the Chrome Web Store (link on
+[igorsirotin.dev/extensions/github-pr-diffstat-filter](https://igorsirotin.dev/extensions/github-pr-diffstat-filter/)
+once it is published), or unpacked:
 1. `chrome://extensions` → enable *Developer mode* → *Load unpacked* → pick this directory.
 
 Firefox (121+):
@@ -93,5 +95,17 @@ npm install        # Playwright, only needed for the e2e check
 npm test           # unit tests for pattern matching and the arithmetic
 GH_TOKEN=... npm run e2e -- https://github.com/logos-co/logos-chat-module/pull/76
 VIEWED=README.md,src/a.rs GH_TOKEN=... npm run e2e -- <pr-url>   # pretend these files are viewed
-npm run package    # zip for store upload
+npm run package    # dist/<name>-<version>.zip, checks manifest/package.json versions agree
+npm run store:assets  # icons and store images from store/
 ```
+
+## Releasing
+
+1. Bump `version` in `manifest.json`, `package.json` and `package-lock.json`, and add a CHANGELOG entry.
+2. Merge, then publish a GitHub Release `vX.Y.Z` with the CHANGELOG entry as notes.
+3. `.github/workflows/release.yml` tests, checks the tag against the manifest, attaches the zip to the
+   release, waits for approval in the `chrome-web-store` environment, then uploads to the Chrome Web
+   Store and submits it for review (`scripts/cws-publish.sh`, CWS API v2, keyless auth).
+
+Store listing text and privacy answers live in [`store/listing.md`](store/listing.md); the privacy
+policy is at [igorsirotin.dev/extensions/github-pr-diffstat-filter/privacy](https://igorsirotin.dev/extensions/github-pr-diffstat-filter/privacy/).

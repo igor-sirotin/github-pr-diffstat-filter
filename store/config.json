@@ -1,0 +1,8 @@
+{
+  "name": "GitHub PR Diffstat Filter",
+  "tagline": "PR line counts without lockfiles",
+  "screenshots": [
+    { "image": "docs/left-to-review.png", "caption": "Line counts without lockfiles, and what is left to review" },
+    { "image": "docs/org-tokens.png", "caption": "Your own patterns, and optional read-only tokens" }
+  ]
+}
