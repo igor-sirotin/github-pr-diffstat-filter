@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // Renders the extension icons and Chrome Web Store images from store/.
 //   icons/icon{16,32,48,128}.png      <- store/icon.svg
 //   store/out/promo-440x280.png       <- small promo tile
