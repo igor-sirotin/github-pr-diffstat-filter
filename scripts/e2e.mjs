@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // Loads the unpacked extension into Chromium and checks a real PR.
 // Usage: GH_TOKEN=... node scripts/e2e.mjs [pr-url] [screenshot-dir]
 import { chromium } from 'playwright';

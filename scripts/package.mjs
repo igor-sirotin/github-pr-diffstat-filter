@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // Builds dist/<name>-<version>.zip for the Chrome Web Store from an allowlist,
 // after checking that package.json and manifest.json agree on the version.
 // With a tag argument (e.g. v1.2.3) it also checks the tag matches.
