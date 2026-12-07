@@ -3,7 +3,9 @@ name: Release
 # Publish a GitHub Release vX.Y.Z (matching manifest.json) to ship it to the Chrome Web Store.
 # The publish job runs in the `chrome-web-store` environment, which needs Igor's approval.
 # Auth is keyless: GitHub OIDC -> GCP Workload Identity Federation -> service account token.
-# Setup: https://github.com/igor-sirotin/infra/tree/main/chrome-web-store
+# Needs, in repo settings: environment `chrome-web-store` (required reviewer), and Actions
+# variables GCP_WIF_PROVIDER, CWS_SERVICE_ACCOUNT (a service account added to the CWS
+# publisher, trusted by the WIF provider for this repo), CWS_PUBLISHER_ID, CWS_ITEM_ID.
 on:
   release:
     types: [published]
