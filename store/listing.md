@@ -1,8 +1,8 @@
 # Chrome Web Store listing
 
 Source of truth for the fields the CWS API can't set. Paste into the Developer Dashboard
-Keep the description free of keyword lists (e.g. lists of package managers): CWS rejects them as spam ("Yellow Argon").
 on first submission and whenever this file changes.
+Keep the description free of keyword lists (e.g. lists of package managers): CWS rejects them as spam ("Yellow Argon").
 
 ## Package
 
