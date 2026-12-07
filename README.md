@@ -26,7 +26,7 @@ It works in the PR header on every PR tab (conversation, commits, checks) and in
 ## Install
 
 Chrome / Chromium / Brave / Edge: from the Chrome Web Store (link on
-[igorsirotin.dev/extensions/github-pr-diffstat-filter](https://igorsirotin.dev/extensions/github-pr-diffstat-filter/)
+[igorsirotin.dev/projects/github-pr-diffstat-filter](https://igorsirotin.dev/projects/github-pr-diffstat-filter/)
 once it is published), or unpacked:
 1. `chrome://extensions` → enable *Developer mode* → *Load unpacked* → pick this directory.
 
@@ -108,4 +108,4 @@ npm run store:assets  # icons and store images from store/
    Store and submits it for review (`scripts/cws-publish.sh`, CWS API v2, keyless auth).
 
 Store listing text and privacy answers live in [`store/listing.md`](store/listing.md); the privacy
-policy is at [igorsirotin.dev/extensions/github-pr-diffstat-filter/privacy](https://igorsirotin.dev/extensions/github-pr-diffstat-filter/privacy/).
+policy is at [igorsirotin.dev/projects/github-pr-diffstat-filter/privacy](https://igorsirotin.dev/projects/github-pr-diffstat-filter/privacy/).
