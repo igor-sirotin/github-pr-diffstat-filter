@@ -41,7 +41,7 @@ Open source: https://github.com/igor-sirotin/github-pr-diffstat-filter
 **Icon:** `icons/icon128.png`
 **Screenshots (1280×800):** `store/out/screenshot-1.png`, `store/out/screenshot-2.png`
 **Small promo tile (440×280):** `store/out/promo-440x280.png`
-**Homepage URL:** https://igorsirotin.dev/extensions/github-pr-diffstat-filter/
+**Homepage URL:** https://igorsirotin.dev/projects/github-pr-diffstat-filter/
 **Support URL:** https://github.com/igor-sirotin/github-pr-diffstat-filter/issues
 
 Regenerate images with `npm run store:assets` after changing `store/icon.svg`, `store/config.json` or the docs screenshots.
@@ -62,7 +62,7 @@ Show GitHub pull request line counts that leave out files matching user-defined 
 - Not ticked: *Website content*. The page is read locally to find the diffstat; only the repository and PR number leave the browser, in requests to api.github.com.
 - Certify all three: not sold to third parties; not used or transferred for purposes unrelated to the single purpose; not used or transferred to determine creditworthiness or for lending.
 
-**Privacy policy URL:** https://igorsirotin.dev/extensions/github-pr-diffstat-filter/privacy/
+**Privacy policy URL:** https://igorsirotin.dev/projects/github-pr-diffstat-filter/privacy/
 
 ## Distribution tab
 
