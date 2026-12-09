@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-09)
 
 ### Changed
 
@@ -9,7 +9,7 @@
   and a sticky Save bar. Dark mode follows the OS. Status messages no longer use red/green.
 - Store screenshot 2 regenerated from the new options page (`npm run shots -- --store`).
 
-## 0.2.1 (unreleased)
+## 0.2.1 (2026-12-08)
 
 First Chrome Web Store release.
 
