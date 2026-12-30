@@ -118,4 +118,6 @@ policy is at [igorsirotin.dev/projects/github-pr-diffstat-filter/privacy](https:
 
 ## License
 
-[Apache License 2.0](LICENSE). The fonts are under the SIL Open Font License 1.1.
+[Apache License 2.0](LICENSE). The fonts are under the SIL Open Font License 1.1, see [`src/fonts`](src/fonts).
+
+Not affiliated with, endorsed by or connected to GitHub. GitHub is a trademark of GitHub, Inc.
