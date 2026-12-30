@@ -25,9 +25,9 @@ It works in the PR header on every PR tab (conversation, commits, checks) and in
 
 ## Install
 
-Chrome / Chromium / Brave / Edge: from the Chrome Web Store (link on
-[igorsirotin.dev/projects/github-pr-diffstat-filter](https://igorsirotin.dev/projects/github-pr-diffstat-filter/)
-once it is published), or unpacked:
+Chrome / Chromium / Brave / Edge: from the [Chrome Web Store](https://chromewebstore.google.com/detail/dkhggeakpkdjmlhkgnemoboibpggcckg).
+
+To run it from source instead:
 1. `chrome://extensions` → enable *Developer mode* → *Load unpacked* → pick this directory.
 
 Firefox (121+):
