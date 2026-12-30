@@ -115,3 +115,7 @@ verbatim from it, `src/options.css` adapts its base styles and form components, 
 
 Store listing text and privacy answers live in [`store/listing.md`](store/listing.md); the privacy
 policy is at [igorsirotin.dev/projects/github-pr-diffstat-filter/privacy](https://igorsirotin.dev/projects/github-pr-diffstat-filter/privacy/).
+
+## License
+
+[Apache License 2.0](LICENSE). The fonts are under the SIL Open Font License 1.1.
