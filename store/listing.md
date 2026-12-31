@@ -34,6 +34,8 @@ Left to review: once you mark files as Viewed, a pill next to the diffstat shows
 • Works on every PR tab and in the classic Files changed view
 • No analytics, no tracking, no server. Tokens stay on your device and are only sent to api.github.com
 
+An independent project, not affiliated with or endorsed by GitHub.
+
 Open source: https://github.com/igor-sirotin/github-pr-diffstat-filter
 ```
 
